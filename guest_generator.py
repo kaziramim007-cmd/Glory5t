@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-DEV Ƭᴀɴᴠɪʀ×͜× GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
+DEV ABIR GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
 - Direct-IP Smart Concurrency & 429 Circuit Breaker (prevents 15-20 min hangs & IP burnout)
 - Strict socket timeouts & clean session lifecycle (safe for multi-day uptime)
 - Automatic clan join retries & thread-safe file/cache locking
@@ -49,7 +49,7 @@ except Exception:
 # ==================== CONFIG ====================
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(
-    os.environ.get("Ƭᴀɴᴠɪʀ×͜×_DATA_DIR")
+    os.environ.get("ABIR_DATA_DIR")
     or os.environ.get("DATA_DIR")
     or os.path.join(CURRENT_DIR, "data")
 )
@@ -102,8 +102,8 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "Developer Ƭᴀɴᴠɪʀ×͜×"
-    PASSWORD_PREFIX = "Ƭᴀɴᴠɪʀ×͜×"
+    BRAND = "Developer Abir"
+    PASSWORD_PREFIX = "TANVIR"
     NICK_PREFIX = "Ƭᴀɴᴠɪʀ×͜×"
 
 
@@ -366,7 +366,7 @@ def get_shared_generator_pool() -> ThreadPoolExecutor:
         if _SHARED_GEN_POOL is None:
             _SHARED_GEN_POOL = ThreadPoolExecutor(
                 max_workers=GEN_MAX_WORKERS,
-                thread_name_prefix="Ƭᴀɴᴠɪʀ×͜×_gen",
+                thread_name_prefix="abir_gen",
             )
         return _SHARED_GEN_POOL
 
@@ -536,16 +536,16 @@ SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 
 def normalize_name_prefix(prefix: Optional[str]) -> str:
     cleaned = str(prefix or "").replace(" ", "").strip()[:6]
-    return cleaned if cleaned else "Ƭᴀɴᴠɪʀ×͜×"
+    return cleaned if cleaned else "ᴀʙɪʀ"
 
 
-def generate_random_name(prefix: str = "Ƭᴀɴᴠɪʀ×͜×") -> str:
+def generate_random_name(prefix: str = "ᴀʙɪʀ") -> str:
     base = normalize_name_prefix(prefix)
     suffix = "".join(random.choices(SUPERSCRIPT_DIGITS, k=5))
     return f"{base}{suffix}"
 
 
-PASSWORD_BASE = "Ƭᴀɴᴠɪʀ×͜×_OFFICIAL_"
+PASSWORD_BASE = "ABIR_OFFICIAL_"
 
 
 def generate_password() -> str:
@@ -1246,7 +1246,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "Ƭᴀɴᴠɪʀ×͜×",
+        prefix: str = "ᴀʙɪʀ",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -1566,7 +1566,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "Ƭᴀɴᴠɪʀ×͜×",
+        prefix: str = "ᴀʙɪʀ",
         active_mode: bool = True,
         callback=None,
         bio: Optional[str] = None,
@@ -1695,5 +1695,5 @@ class AccountGenerator:
         if not results and errs:
             cls.last_error = errs[-1]
             _emit(f"[DIAG] Upstream reason: {errs[-1]}")
-        _emit(f"Generated {len(results)}/{target_count} Developer Ƭᴀɴᴠɪʀ×͜× accounts successfully.")
+        _emit(f"Generated {len(results)}/{target_count} Developer Abir accounts successfully.")
         return results
